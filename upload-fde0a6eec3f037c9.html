@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برامج الدراسات العليا ورسومها</title>
+<meta name="description" content="برامج الدراسات العليا بكلية العلوم جامعة المنصورة ورسومها. تبويب لرسوم كل برنامج وشروط قيده، وتبويب يعرض البرامج المتاحة حسب مؤهلك. صفحة عربية للدبلوم والدبلوم المهني والماجستير والدكتوراه.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f7f3ec;--card:#fff;--ink:#1f2326;--mut:#6b6f73;--line:#e7ddcc;--brand:#0e4a5a;--brand2:#137083;--gold:#c99a3b;--soft:#eef5f6;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#101517;--card:#182023;--ink:#eef2f3;--mut:#9fabaf;--line:#2c383c;--brand:#7fd0de;--brand2:#137083;--soft:#1d2b30}}
+:root[data-theme="light"]{--bg:#f7f3ec;--card:#fff;--ink:#1f2326;--mut:#6b6f73;--line:#e7ddcc;--brand:#0e4a5a;--soft:#eef5f6}
+:root[data-theme="dark"]{--bg:#101517;--card:#182023;--ink:#eef2f3;--mut:#9fabaf;--line:#2c383c;--brand:#7fd0de;--soft:#1d2b30}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.7}
+main{max-width:760px;margin:auto;padding:16px 14px 48px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{background:linear-gradient(135deg,#0a3947,#137083);color:#fff;border-radius:18px;padding:22px 20px;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:1.6rem;font-weight:800}header p{margin:2px 0 0;opacity:.9}
+.pill{display:inline-block;margin-top:10px;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 14px;font-size:.85rem}
+</style>
+<header><p>كلية العلوم — جامعة المنصورة</p><h1>برامج الدراسات العليا ورسومها</h1></header>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 10px}
+.tabs button{font:inherit;font-weight:700;padding:10px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--brand2);border-color:var(--brand2);color:#fff}
+@media(max-width:480px){.tabs{grid-template-columns:1fr 1fr}}
+label{font-weight:700;display:block;margin-bottom:4px}
+select{font:inherit;width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--brand2);background:var(--card);color:var(--ink)}
+</style>
+<style>
+.alert{margin-top:14px;border:1.5px solid #b4432f;border-radius:12px;padding:10px 14px;background:var(--card)}.alert b{color:#c0503a}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;border-bottom:2px solid var(--gold);padding-bottom:10px}
+.main button{font:inherit;font-weight:800;padding:11px 4px;border-radius:12px;border:1.5px solid var(--brand2);background:var(--card);color:var(--ink);cursor:pointer}
+.main button[aria-pressed="true"]{background:var(--brand2);color:#fff}
+.en{display:inline-block;border:1.5px solid var(--brand2);border-radius:99px;padding:2px 14px;font-weight:700;font-size:.9rem;margin-bottom:8px}
+.off{border:1.5px dashed #b4432f;border-radius:12px;padding:10px 14px;font-weight:700;color:#c0503a;margin-bottom:10px}
+.req{padding:8px 14px;border-top:1px solid var(--line)}.req b{color:var(--brand)}.mark{color:#c0503a;font-weight:700}
+.hit{display:block;width:100%;text-align:right;font:inherit;background:var(--card);color:var(--ink);border:0;border-top:1px solid var(--line);padding:9px 14px;cursor:pointer}
+label+select+label{margin-top:10px}
+</style>
+<div class="alert"><b>⛔ غير مقبول في أي برنامج:</b> البكالوريوس المدمج، وخريجو الجامعات التكنولوجية، وخريجو المعاهد.</div>
+<div class="main" role="group" aria-label="الأقسام"><button type="button" id="t1">الرسوم الدراسية</button><button type="button" id="t2">البرامج المتاحة لمؤهلك</button></div>
+<section id="p1">
+<div class="tabs" id="tabs" role="group" aria-label="الدرجة العلمية"></div>
+<label for="spec">التخصص</label>
+<select id="spec"></select>
+
+<style>
+.hint{color:var(--mut);text-align:center;margin:28px 0}
+h2{font-size:1.15rem;color:var(--brand);margin:22px 0 8px;font-weight:800}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.box h3{margin:0;padding:8px 14px;background:var(--soft);font-size:.95rem;color:var(--brand)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--line)}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row small{color:var(--mut)}
+.sub{background:var(--soft);font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#0a3947,#137083);color:#fff;border-radius:14px;padding:12px 16px;border-right:6px solid var(--gold)}
+.total b{font-size:1.5rem;white-space:nowrap}
+ol{list-style:none;padding:0;margin:0;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 46px 14px 0}
+ol li::before{content:counter(s);position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand2);color:#fff;display:grid;place-items:center;font-weight:700}
+.warn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;background:var(--card);font-weight:700}
+footer{color:var(--mut);font-size:.82rem;margin-top:20px;text-align:center}
+.box.note{border:2px solid #d98e04;margin-top:18px}
+.box.note ul{margin:6px 0;padding-inline-start:38px;padding-inline-end:14px;line-height:1.9}
+.box.note .no{margin-top:8px;font-weight:700}
+#q{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:10px;border:2px solid #14606e;background:transparent;color:inherit}
+</style>
+<div id="out" aria-live="polite"><p class="hint">اختر الدرجة ثم التخصص لعرض الرسوم مفصلة.</p></div>
+</section>
+<section id="p2" hidden>
+<p style="margin:14px 0 8px">اختر مؤهلك لتظهر البرامج التي يمكنك التقدم لها، ثم اضغط على البرنامج لعرض رسومه.</p>
+<label for="q">🔍 ابحث بمؤهلك</label><input id="q" type="search" placeholder="مثال: خريج علوم كيمياء حيوان" autocomplete="off">
+<p class="warn">⚠️ نتيجة البحث استرشادية وغير مضمونة.</p>
+<div id="sug" aria-live="polite"></div>
+<p class="hint" style="margin:10px 0 4px">أو اختر من القوائم:</p>
+<label for="col">أنا حاصل على</label><select id="col"></select>
+<label for="maj" id="majl">الشعبة / التخصص</label><select id="maj"></select>
+<div id="res" aria-live="polite"></div>
+</section>
+<footer>المبالغ بالجنيه المصري للطلاب المصريين.</footer>
+</main>
+<script>
+const M='الرياضيات',P='الفيزياء',G='الجيولوجيا',B='النبات',Z='علم الحيوان',C='الكيمياء';
+const phys=['الفيزياء النظرية','الفيزياء التجريبية','الفيزياء الحيوية','الفيزياء الطبية'];
+const geo=['الجيوفيزياء التطبيقية','الصخور الرسوبية والترسيب','الجيولوجيا البيئية','الصخور والجيوكيمياء ورواسب الخامات','الطبقات والحفريات','جيولوجيا البترول','جيولوجيا المياه'];
+const bot=['البيئة النباتية','الميكروبيولوجي','فسيولوجيا النبات','التصنيف الزهري والفلورا المصرية','الخلية والوراثة','التكنولوجيا الحيوية وتطبيقاتها'];
+const zoo=['التشريح المقارن والأجنة','الحشرات العام','بيولوجيا الخلية والأنسجة والوراثة','علم وظائف الأعضاء','العلوم البيئية','اللافقاريات والطفيليات'];
+const chem=['الكيمياء الفيزيائية','الكيمياء التحليلية','الكيمياء العضوية','الكيمياء الحيوية','الكيمياء غير العضوية'];
+const D={
+ dip:{name:'دبلوم',list:{[M]:['ميكانيكا الفضاء'],[P]:['الفيزياء العامة','فيزياء الأشعة','فيزياء المواد','فيزياء الطاقة العالية','علم القياس (المترولوجيا)','القياسات الضوئية واللونية'],[B]:['زراعة الأنسجة النباتية وتربية النبات','البيئة النباتية التطبيقية','الميكروبيولوجيا التطبيقية','تكنولوجيا استصلاح واستزراع الأراضي الصحراوية','التلوث البيئي والأمان الحيوي'],[Z]:['الأجنة وتقنيات الحقن المجهري','التحاليل المعملية البيولوجية','الحشرات الاقتصادية والطبية','اللافقاريات والطفيليات'],[C]:['الكيمياء الحيوية','الكيمياء الشرعية التطبيقية','الصناعات الكيميائية','صناعة البوليمرات والبتروكيماويات']}},
+ pro:{name:'دبلوم مهني',list:{[C]:['السلامة والصحة المهنية والبيئية']}},
+ msc:{name:'ماجستير',list:{[M]:['الرياضيات البحتة','الرياضيات التطبيقية','علوم الحاسب','الإحصاء الرياضي'],[P]:phys,[G]:geo,[B]:bot,[Z]:zoo,[C]:chem}},
+ phd:{name:'دكتوراه',list:{[M]:['الرياضيات البحتة','الرياضيات التطبيقية','علوم الحاسب','الإحصاء الرياضي'],[P]:phys,[G]:geo,[B]:bot,[Z]:zoo,[C]:chem}}
+};
+
+const SC='بكالوريوس العلوم',AG='بكالوريوس الزراعة',ED='بكالوريوس التربية',HS='العلوم الصحية (جامعات حكومية)',MED='الطب البشري',PH='الصيدلة',DEN='طب الأسنان',VET='الطب البيطري',BT='تكنولوجيا حيوية (جامعات خاصة وأهلية)',OTH='بكالوريوس أو ليسانس آخر';
+const KA='كيمياء/حيوان',KI='كيمياء/حشرات',KN='كيمياء/نبات',KF='كيمياء/فيزياء',KG='كيمياء/جيولوجيا',KS='كيمياء خاص',BC='الكيمياء الحيوية',ABC='الكيمياء الحيوية التطبيقية والبيولوجيا الجزيئية',FOR='الكيمياء والأدلة الجنائية',BIO='التكنولوجيا الحيوية',ENV='علوم البيئة',ZS='حيوان خاص',NS='نبات خاص',GEO='جيولوجيا',GS='جيولوجيا خاص',GP='جيوفيزياء',PM='جيولوجيا البترول والتعدين';
+const forensic=[KA,KI,KN,KF,BC,KG,KS,FOR,BIO,ENV],edu=['الكيمياء','العلوم البيولوجية','تعليم أساسي علوم'];
+const A='*';
+// مسميات مختلفة بين الجامعات لنفس الشعبة
+const canon=x=>x==='حيوان وكيمياء'||x==='كيمياء حيوان'?KA:x;
+const R={
+'dip|التحاليل المعملية البيولوجية':{[SC]:['كيمياء',KA,KI,KN,'الميكروبيولوجي',BC],[AG]:['تقنية حيوية','إنتاج حيواني وسمكي','علوم وتكنولوجيا الأغذية','نظم التغذية'],[MED]:A,[PH]:A,[VET]:A,[ED]:edu,[HS]:A},
+'dip|الميكروبيولوجيا التطبيقية':{[SC]:A,[AG]:A,[MED]:A,[PH]:A,[ED]:edu,[HS]:A},
+'dip|الكيمياء الحيوية':{[SC]:[...forensic,ABC],[MED]:A,[PH]:A,[AG]:A,[ED]:['الكيمياء','تعليم أساسي علوم'],[HS]:A},
+'dip|فيزياء الأشعة':{[SC]:['فيزياء','فيزياء حيوية',KF],[ED]:['فيزياء']},
+'dip|الكيمياء الشرعية التطبيقية':{[MED]:A,[PH]:A,[SC]:forensic},
+'dip|الأجنة وتقنيات الحقن المجهري':{[SC]:[ZS,'حيوان وكيمياء','كيمياء حيوان',FOR,BC,'التحاليل التطبيقية للعلوم البيولوجية'],[BT]:A,[MED]:A,[PH]:A,[DEN]:A,[VET]:A},
+'pro|السلامة والصحة المهنية والبيئية':{[SC]:A,[AG]:A,[ED]:A,[HS]:A,[MED]:A,[PH]:A,[DEN]:A,[VET]:A,[BT]:A,[OTH]:A}
+};
+const NOTE={'dip|الميكروبيولوجيا التطبيقية':'خريج العلوم: جميع الشعب بشرط دراسة مواد نبات.','pro|السلامة والصحة المهنية والبيئية':'يقبل أي بكالوريوس أو ليسانس من جامعة حكومية أو أهلية أو خاصة.'};
+const ms=(n,l,x)=>R['msc|'+n]=Object.assign({[SC]:l},x);
+ms(BC,[BC,ABC]);
+for(const n of ['الكيمياء الفيزيائية','الكيمياء التحليلية','الكيمياء العضوية','الكيمياء غير العضوية'])ms(n,[KA,KI,'الثروة السمكية',KN,KF,'الكيمياء الصناعية',KG,KS,FOR]);
+ms('الميكروبيولوجي',['كيمياء/ميكروبيولوجي',NS,KN],{[HS]:['مختبرات طبية']});
+ms('البيئة النباتية',[ENV,KN,NS]);ms('فسيولوجيا النبات',[KN,'بيولوجي',NS]);ms('التصنيف الزهري والفلورا المصرية',[KN]);ms('الخلية والوراثة',[KN,ENV]);ms('التكنولوجيا الحيوية وتطبيقاتها',[BIO]);
+ms('الرياضيات التطبيقية',['الرياضيات']);ms('الرياضيات البحتة',['الرياضيات']);ms('الإحصاء الرياضي',['إحصاء وعلوم حاسب','الإحصاء']);ms('علوم الحاسب',['إحصاء وعلوم حاسب','الإحصاء']);
+for(const n of ['التشريح المقارن والأجنة','بيولوجيا الخلية والأنسجة والوراثة','علم وظائف الأعضاء','اللافقاريات والطفيليات'])ms(n,[KA,ZS]);
+ms('الحشرات العام',[KA,KI,'علم الحشرات','علم الحيوان',ZS]);ms('العلوم البيئية',[KA,ENV,ZS]);
+ms('الصخور الرسوبية والترسيب',[GEO]);ms('الطبقات والحفريات',[KG,GEO,GS]);ms('جيولوجيا البترول',[PM,GS,KG,'جيولوجيا البترول والمياه']);ms('الجيوفيزياء التطبيقية',[GP,GEO,GS]);
+for(const n of ['جيولوجيا المياه','الجيولوجيا البيئية','الصخور والجيوكيمياء ورواسب الخامات'])ms(n,[GEO,GP,PM]);
+ms('الفيزياء النظرية',[KF,'فيزياء']);ms('الفيزياء التجريبية',[KF,'فيزياء']);ms('الفيزياء الحيوية',[KF,'فيزياء','فيزياء حيوية']);ms('الفيزياء الطبية',['فيزياء','فيزياء حيوية',KF],{[HS]:['قسم الأشعة']});
+const active=k=>k.startsWith('msc|')||k.startsWith('phd|')||!!R[k];
+function reqHTML(k){
+ const [d,n]=k.split('|');
+ const wrap=body=>`<div class="box note"><h3>📌 ملاحظة هامة: من يحق له التقديم؟</h3>${body}<div class="req no">⛔ غير مقبول: البكالوريوس المدمج، وخريجو الجامعات التكنولوجية، وخريجو المعاهد.</div></div>`;
+ if(d==='phd')return wrap(`<ul><li>الحاصلون على <b>ماجستير في ${n}</b> (نفس التخصص).</li></ul>`);
+ const li=d==='pro'?'':`<ul>${Object.entries(R[k]).map(([c,l])=>`<li><b>${c}</b>${l===A?'':': '+l.join('، ')}</li>`).join('')}</ul>`;
+ return wrap((NOTE[k]?`<div class="req mark">${NOTE[k]}</div>`:'')+li);
+}
+function top_(k){
+ let h=k.startsWith('pro|')?'<p class="warn">⚠️ تنبيه: الدراسة في هذا الدبلوم باللغة الإنجليزية. تأكد من قدرتك على الدراسة بها قبل التقديم وسداد الرسوم.</p>':'<span class="en">🌐 الدراسة باللغة الإنجليزية</span>';
+ return h+(active(k)?'':'<div class="off">غير متاح للتقديم حاليًا. الرسوم معروضة للعلم فقط.</div>');
+}
+const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const sum=r=>r.reduce((a,x)=>a+x[1],0);
+const box=(title,rows)=>`<div class="box"><h3>${title}</h3>${rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${f(r[1])}</b></div>`).join('')}<div class="row sub"><span>الإجمالي</span><b>${f(sum(rows))}</b></div></div>`;
+const total=(t,n)=>`<div class="total"><span>${t}</span><b>${f(n)} ج.م</b></div>`;
+const steps=a=>`<h2>خطوات التقديم والسداد</h2><ol>${a.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+let deg='dip';
+const tabs=document.getElementById('tabs'),sel=document.getElementById('spec'),out=document.getElementById('out');
+for(const k in D){const b=document.createElement('button');b.type='button';b.textContent=D[k].name;b.dataset.k=k;b.onclick=()=>{deg=k;fill();save()};tabs.append(b)}
+function fill(v){
+ [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===deg));
+ sel.innerHTML='<option value="">— اختر التخصص —</option>'+Object.entries(D[deg].list).map(([d,l])=>`<optgroup label="${d}">${l.map(s=>`<option value="${d}|${s}">${s}${active(deg+'|'+s)?'':' (غير متاح)'}</option>`).join('')}</optgroup>`).join('');
+ const all=[...sel.options].filter(o=>o.value);
+ sel.value=v&&all.some(o=>o.value===v)?v:(all.length===1?all[0].value:'');
+ show();
+}
+function show(){
+ if(!sel.value){out.innerHTML='<p class="hint">اختر التخصص لعرض الرسوم مفصلة.</p>';return}
+ const [dept,spec]=sel.value.split('|'),diploma=deg==='dip'||deg==='pro';
+ const uni=deg==='phd'?1179.25:1079.25;
+ const e=[['رسم الملف الإلكتروني',357]];
+ if(diploma)e.push(['امتحان القبول',500]);
+ const fixed=[['بنك المعرفة المصري',500],['إيصال أسر الشهداء',10],['رسوم الجامعة',uni]];
+ let prog=deg==='msc'?5000:deg==='phd'?6000:4800;
+ if(diploma&&dept===C&&spec==='الكيمياء الحيوية')prog=7200;
+ if(deg==='pro'||(deg==='dip'&&spec==='الأجنة وتقنيات الحقن المجهري'))prog=10800;
+ const reg=diploma?fixed:[...fixed,['فحص أخلاقيات البحث العلمي',600],['فحص تشابه عنوان الرسالة (مرة واحدة — المكتبة المركزية)',107]];
+ const done=[['فتح قاعة المناقشات (قبل التشكيل)',500],['الشهادة الكرتون (قبل المنح)',507]];
+ const pr=[[diploma?'رسوم الساعات المعتمدة (إجمالي البرنامج)':'رسوم البرنامج (سنويًا)',prog]];
+ let h=`<h2>${D[deg].name} — ${spec} <small style="color:var(--mut);font-weight:600">(${dept})</small></h2>`;
+ h+=top_(deg+'|'+spec);
+ if(!diploma)h+='<h2>السنة الأولى</h2>';
+ h+=box('١. رسوم الخدمات الإلكترونية',e)+box('٢. الرسوم الثابتة',reg)+box('٣. رسوم البرنامج',pr);
+ h+=total(diploma?'إجمالي رسوم الدبلوم':'إجمالي السنة الأولى',sum(e)+sum(reg)+prog);
+ if(!diploma){
+  const later=fixed.slice(1);
+  h+='<h2>باقي السنوات (عن كل سنة)</h2>'+box('الرسوم الثابتة',later)+box('رسوم البرنامج',pr)+total('الإجمالي السنوي',sum(later)+prog);
+  h+='<h2>رسوم المناقشة والمنح (مرة واحدة)</h2>'+box('تُضاف على ما سبق',done);
+ }else h+='<h2>رسوم المنح (مرة واحدة)</h2>'+box('تُضاف على ما سبق',[['الشهادة الكرتون (قبل المنح)',407]]);
+ h+=diploma?steps(['التقديم إلكترونيًا.',`سداد رسوم الخدمات الإلكترونية (${f(sum(e))} ج.م) بمجرد التقديم.`,'إعلان الطلاب بموعد امتحان القبول.','بعد اجتياز الامتحان تُعلن النتيجة على نظام ابن الهيثم.',`سداد رسوم العام الدراسي (${f(sum(fixed)+prog)} ج.م) مرة واحدة خلال أسبوع من إعلان النتيجة.`,`قبل المنح: رسوم الشهادة الكرتون (${f(407)} ج.م).`])+'<p class="warn">⚠️ في حالة عدم الدفع خلال أسبوع يُحذف تقديم الطالب.</p>'
+ :steps([`سداد رسم الملف الإلكتروني (${f(357)} ج.م) أولًا.`,`مع سيمنار التسجيل يُسدد باقي الرسوم كاملة (${f(sum(reg)-107+prog)} ج.م).`,`فحص تشابه عنوان الرسالة (${f(107)} ج.م) يُدفع مرة واحدة في المكتبة المركزية.`,`قبل تشكيل لجنة المناقشة: رسوم فتح قاعة المناقشات (${f(500)} ج.م).`,`قبل المنح: رسوم الشهادة الكرتون (${f(507)} ج.م).`])+'<p class="warn">⚠️ لن يُعتمد التسجيل إلا بعد السداد.</p>';
+ if(active(deg+'|'+spec))h+=reqHTML(deg+'|'+spec);
+ out.innerHTML=h;
+ if(!active(deg+'|'+spec)){const o=[...out.querySelectorAll('h2')].find(x=>x.textContent==='خطوات التقديم والسداد');while(o&&o.nextSibling)o.nextSibling.remove();o&&o.remove()}
+}
+function save(){try{localStorage.setItem('prog',JSON.stringify([deg,sel.value]))}catch(e){}}
+sel.onchange=()=>{show();save()};
+let v;try{const s=JSON.parse(localStorage.getItem('prog'));if(s&&D[s[0]]){deg=s[0];v=s[1]}}catch(e){}
+fill(v);
+
+const $=i=>document.getElementById(i),col=$('col'),maj=$('maj');
+const opts=l=>'<option value="">— اختر —</option>'+l.map(x=>`<option>${x}</option>`).join('');
+const MSC='ماجستير',other='شعبة أو تخصص آخر';
+const listFor=c=>{if(c===MSC)return Object.values(D.phd.list).flat();if(![SC,AG,ED,HS].includes(c))return null;const s=new Set();for(const r of Object.values(R))if(Array.isArray(r[c]))r[c].forEach(x=>s.add(x));return [...[...s].sort((a,b)=>a.localeCompare(b,'ar')),other]};
+col.innerHTML=opts([SC,AG,ED,HS,MED,PH,DEN,VET,BT,OTH,MSC]);
+col.onchange=()=>{const l=listFor(col.value);maj.hidden=$('majl').hidden=!l;maj.innerHTML=l?opts(l):'';found()};
+maj.onchange=found;maj.hidden=$('majl').hidden=true;
+function found(){
+ const c=col.value,m=maj.value,res=$('res');
+ if(!c||(!maj.hidden&&!m)){res.innerHTML='';return}
+ let h='';
+ for(const d in D){
+  const hits=[];
+  for(const [dept,l] of Object.entries(D[d].list))for(const n of l){
+   const k=d+'|'+n,r=R[k];
+   if(d==='phd'?(c===MSC&&n===m):(r&&r[c]&&(r[c]===A||r[c].some(x=>canon(x)===canon(m)))))hits.push([dept,n,k]);
+  }
+  if(hits.length)h+=`<div class="box" style="margin-top:12px"><h3>${D[d].name}</h3>${hits.map(([dept,n,k])=>`<button type="button" class="hit" data-d="${d}" data-v="${dept}|${n}">${n}${k==='dip|الميكروبيولوجيا التطبيقية'&&c===SC?' <span class="mark">— بشرط دراسة مواد نبات</span>':''} ‹</button>`).join('')}</div>`;
+ }
+ res.innerHTML=h||'<p class="hint">لا توجد برامج متاحة لهذا المؤهل.</p>';
+}
+const norm=t=>t.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+const STOP=new Set('خريج خريجه انا حاصل علي من في معايا بكالوريوس بكالريوس بكالوريس ليسانس كليه قسم شعبه تخصص و ماجستير دكتوراه جامعه'.split(' '));
+const SYN={'بيوتكنولوجي':'تكنولوجيا حيويه','بايوتكنولوجي':'تكنولوجيا حيويه','بيوتك':'تكنولوجيا حيويه','احياء':'علوم بيولوجيه','بيولوجي':'بيولوجي','صيدلي':'صيدله','فارما':'صيدله','بيطره':'بيطري','سنان':'اسنان','كمياء':'كيمياء'};
+const toks=t=>norm(t).split(/[^\u0621-\u064Aa-z0-9]+/).filter(x=>x&&!STOP.has(x)).flatMap(x=>(SYN[x]||x).split(' ')).map(x=>x.length>4&&x.startsWith('وال')?x.slice(3):x.length>3&&x.startsWith('ال')?x.slice(2):x);
+const grams=w=>Array.from({length:w.length-1},(_,i)=>w.substr(i,2));
+function sim(a,b){
+ if(a===b)return 1;
+ if(a==='و'+b||b==='و'+a)return .95;
+ if(a.length>=3&&b.startsWith(a))return .85;
+ const x=grams(a),y=grams(b);if(!x.length||!y.length)return 0;
+ const pool=[...y];let n=0;for(const g of x){const i=pool.indexOf(g);if(i>=0){n++;pool.splice(i,1)}}
+ const d=2*n/(x.length+y.length);return d>=.6?d*.85:0;
+}
+const SHORT={[SC]:'علوم',[AG]:'زراعة',[ED]:'تربية',[HS]:'علوم صحية',[MED]:'طب بشري',[PH]:'صيدلة',[DEN]:'طب أسنان',[VET]:'طب بيطري',[BT]:'تكنولوجيا حيوية',[OTH]:''};
+const IDX=[];
+for(const c in SHORT){
+ IDX.push({c,m:'',label:c,t:toks(SHORT[c])});
+ for(const m of (listFor(c)||[]))if(m!==other)IDX.push({c,m,label:c+' — '+m,t:toks(SHORT[c]+' '+m)});
+}
+for(const m of listFor(MSC))IDX.push({c:MSC,m,label:'ماجستير '+m,t:toks(m)});
+const OTHERF=/هندس|حاسبات|تمريض|علاج طبيعي|تجار|حقوق|اداب|السن|اعلام|فنون|اثار|سياح|رياضيه|اقتصاد|زراعه وتكنولوجيا/;
+let SUG=[];
+function suggest(){
+ const raw=$('q').value.trim(),box=$('sug'),n=norm(raw);SUG=[];
+ if(!raw){box.innerHTML='';return}
+ if(/مدمج|معهد|معاهد|تكنولوجيه|(جامعه|جامعات) (ال)?تكنولوجي/.test(n)){box.innerHTML='<div class="off">⛔ غير مقبول في أي برنامج: البكالوريوس المدمج، وخريجو الجامعات التكنولوجية، وخريجو المعاهد.</div>';return}
+ const msc=/ماجستير/.test(n),q=toks(raw);
+ if(OTHERF.test(n))SUG=[IDX.find(e=>e.c===OTH)];
+ else if(msc&&!q.length){box.innerHTML='<p class="hint">اكتب تخصص الماجستير، مثال: ماجستير كيمياء فيزيائية</p>';return}
+ else{
+  const pool=IDX.filter(e=>(e.c===MSC)===msc&&e.c!==OTH);
+  const scored=pool.map(e=>{
+   const used=new Set();let total=0,low=false;
+   for(const w of q){let best=0,at=-1;e.t.forEach((x,i)=>{const v=sim(w,x);if(v>best){best=v;at=i}});if(!best)low=true;else used.add(at);total+=best}
+   return {e,score:q.length&&!low?total/q.length-.04*(e.t.length-used.size):0};
+  }).filter(x=>x.score>.5).sort((a,b)=>b.score-a.score);
+  SUG=scored.slice(0,6).map(x=>x.e);
+ }
+ box.innerHTML=SUG.length?'<p class="hint" style="margin:8px 0 4px">أقرب النتائج، اضغط على مؤهلك:</p>'+SUG.map((e,i)=>`<button type="button" class="hit" data-i="${i}">${e.label} ‹</button>`).join(''):'<p class="hint">لم نجد مؤهلًا مطابقًا. جرّب كلمة أخرى أو اختر من القوائم.</p>';
+}
+$('q').oninput=suggest;
+$('sug').onclick=ev=>{const b=ev.target.closest('.hit');if(!b)return;const e=SUG[b.dataset.i];col.value=e.c;col.onchange();if(e.m){maj.value=e.m;found()}$('q').value=e.label;$('sug').innerHTML='';(e.m||maj.hidden?$('res'):maj).scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('res').onclick=e=>{const b=e.target.closest('.hit');if(!b)return;deg=b.dataset.d;fill(b.dataset.v);save();page(1);scrollTo(0,0)};
+function page(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2)}
+$('t1').onclick=()=>page(1);$('t2').onclick=()=>page(2);page(1);
+</script>
+</body>
+</html>
